@@ -17,7 +17,7 @@
         </div>
         <div class="mt-4 p-4 rounded-lg border border-blue-200 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-700">
           <p class="text-sm" :class="isDarkMode ? 'text-blue-300' : 'text-blue-700'">
-            <strong>Última atualização:</strong> 27 de agosto de 2025 - Versão 2.0
+            <strong>Última atualização:</strong> 9 de novembro de 2026 - Versão 2.1
           </p>
         </div>
         <div class="mt-4 p-4 rounded-lg border" :class="isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
@@ -345,6 +345,59 @@
           </div>
         </section>
 
+        <!-- YouTube e serviços do Google -->
+        <section id="youtube">
+          <h2 class="text-2xl font-semibold mb-4" :class="isDarkMode ? 'text-gray-200' : 'text-gray-700'">
+            ▶️ Painel de Publicação e Dados do YouTube
+          </h2>
+
+          <p class="leading-relaxed mb-4" :class="isDarkMode ? 'text-gray-300' : 'text-gray-600'">
+            O <strong>Painel Buscalogo</strong> é uma ferramenta interna, usada apenas pela equipe do BuscaLogo
+            para publicar vídeos nos canais do próprio projeto. Ele não é oferecido ao público e não acessa
+            contas de visitantes do site. Esta seção vale somente para as contas Google conectadas a esse painel.
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-lg border" :class="isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
+              <h3 class="text-lg font-medium mb-2 text-blue-600">O que o painel acessa</h3>
+              <ul class="space-y-1 text-sm" :class="isDarkMode ? 'text-gray-300' : 'text-gray-600'">
+                <li>• Identificação e nome do canal conectado</li>
+                <li>• Envio de vídeos, títulos, descrições e agendamentos definidos pela equipe</li>
+                <li>• Estatísticas públicas dos vídeos publicados pelo próprio canal</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-lg border" :class="isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
+              <h3 class="text-lg font-medium mb-2 text-green-600">Uso e armazenamento</h3>
+              <p class="text-sm" :class="isDarkMode ? 'text-gray-300' : 'text-gray-600'">
+                Os dados são usados exclusivamente para publicar e acompanhar os vídeos do canal conectado.
+                O token de acesso fica em servidor próprio, com acesso restrito, e não é compartilhado nem vendido.
+                Os dados enviados ao YouTube são processados pelo Google, inclusive fora do Brasil.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg border" :class="isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
+              <h3 class="text-lg font-medium mb-2 text-amber-600">Serviços de API do YouTube</h3>
+              <p class="text-sm" :class="isDarkMode ? 'text-gray-300' : 'text-gray-600'">
+                O painel utiliza os Serviços de API do YouTube. Ao conectar uma conta, aplicam-se os
+                <a href="https://www.youtube.com/t/terms" class="text-blue-600 hover:underline">Termos de Serviço do YouTube</a>
+                e a
+                <a href="https://policies.google.com/privacy" class="text-blue-600 hover:underline">Política de Privacidade do Google</a>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg border" :class="isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'">
+              <h3 class="text-lg font-medium mb-2 text-red-600">Como revogar o acesso</h3>
+              <p class="text-sm" :class="isDarkMode ? 'text-gray-300' : 'text-gray-600'">
+                O acesso pode ser revogado a qualquer momento nas
+                <a href="https://myaccount.google.com/permissions" class="text-blue-600 hover:underline">permissões da Conta Google</a>.
+                Para solicitar a exclusão dos dados guardados pelo painel, escreva para
+                <a href="mailto:privacidade@buscalogo.com" class="text-blue-600 hover:underline">privacidade@buscalogo.com</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <!-- Alterações -->
         <section>
           <h2 class="text-2xl font-semibold mb-4" :class="isDarkMode ? 'text-gray-200' : 'text-gray-700'">
@@ -359,7 +412,7 @@
           
           <div class="p-4 rounded-lg border border-blue-200 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-700">
             <p class="text-sm" :class="isDarkMode ? 'text-blue-300' : 'text-blue-700'">
-              <strong>Versão atual:</strong> 2.0 - 27 de agosto de 2025
+              <strong>Versão atual:</strong> 2.1 - 9 de novembro de 2026
             </p>
           </div>
         </section>
