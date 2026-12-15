@@ -39,6 +39,7 @@ const routes = [
   },
   {
     path: '/instalar-extensao',
+    alias: '/baixar',
     name: 'InstalarExtensao',
     component: InstalarExtensao
   },

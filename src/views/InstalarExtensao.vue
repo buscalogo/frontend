@@ -9,11 +9,20 @@
           Instalar BuscaLogo
         </h1>
         <p :class="['text-lg max-w-2xl mx-auto', isDarkMode ? 'text-gray-300' : 'text-gray-600']">
-          Extensão na Chrome Web Store + Agent local (launcher) para indexação, DNS <code class="text-sm">.bl</code> / <code class="text-sm">.lo</code> e busca offline.
+          Escolha só abrir os sites da rede ou também contribuir com ela.
         </p>
       </div>
 
       <div class="space-y-8">
+        <BaixarDns />
+
+        <div class="pt-4 text-center">
+          <h2 :class="['text-2xl font-bold mb-2', isDarkMode ? 'text-gray-100' : 'text-gray-800']">Quero contribuir com a rede</h2>
+          <p :class="['text-base', isDarkMode ? 'text-gray-300' : 'text-gray-600']">
+            Instale a extensão e o Agent para indexar páginas, hospedar sites e ajudar na busca.
+          </p>
+        </div>
+
         <!-- Extensão Chrome -->
         <section :class="['p-6 rounded-lg border-2', isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200']">
           <div class="flex items-start space-x-4">
@@ -206,6 +215,7 @@ sudo apt-get install -f   # se faltar dependência</pre>
 
 <script setup>
 import { inject } from 'vue'
+import BaixarDns from '@/components/BaixarDns.vue'
 
 const isDarkMode = inject('isDarkMode', false)
 

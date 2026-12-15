@@ -223,9 +223,9 @@
         <p class="text-[15px] mb-8 text-[var(--bl-muted)]">
           {{ hasEverHadSearchResults ? `Nenhum resultado encontrado para "${searchQuery || searchProgress.query || ''}".` : 'Busque para explorar o conhecimento colaborativo indexado pelas extensões conectadas.' }}
         </p>
-        <router-link v-if="!hasEverHadSearchResults" to="/instalar-extensao"
+        <router-link v-if="!hasEverHadSearchResults" to="/baixar"
           class="inline-flex items-center px-6 py-2.5 rounded-full text-sm font-medium bl-btn-accent transition-all active:scale-95">
-          Instalar extensão e Agent
+          Baixar o BuscaLogo
         </router-link>
       </div>
 

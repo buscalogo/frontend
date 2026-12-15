@@ -86,7 +86,7 @@
             <span class="opacity-40">·</span>
             <router-link to="/roadmap" class="hover:text-[var(--bl-amber)] transition-colors">Roadmap</router-link>
             <span class="opacity-40">·</span>
-            <router-link to="/instalar-extensao" class="hover:text-[var(--bl-amber)] transition-colors">Instalar</router-link>
+            <router-link to="/baixar" class="hover:text-[var(--bl-amber)] transition-colors">Baixar</router-link>
             <span class="opacity-40">·</span>
             <router-link to="/privacidade" class="hover:text-[var(--bl-amber)] transition-colors">Privacidade</router-link>
             <span class="opacity-40">·</span>
