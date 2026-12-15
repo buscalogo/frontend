@@ -44,6 +44,12 @@
       </div>
     </div>
 
+    <p class="mt-6 text-sm text-[var(--bl-muted)]">
+      <strong class="text-[var(--bl-ink)]">Quer um domínio seu?</strong> Depois de instalar, abra
+      <a href="https://registro.bl/" class="underline hover:text-[var(--bl-amber)]">registro.bl</a>, procure um nome e
+      registre. O programa é a sua conta, sem e-mail nem senha. Quem já tem a versão 0.1.27 precisa instalar esta por cima.
+    </p>
+
     <p class="mt-6 text-xs text-[var(--bl-muted)]">
       Versão {{ version }}, em teste. O instalador adiciona o certificado da rede BuscaLogo ao computador, para os sites
       abrirem sem aviso de segurança. O resto da sua internet continua igual, e desinstalar desfaz tudo.
@@ -55,7 +61,7 @@
 
 <script setup>
 // Ao publicar uma versão nova do BuscaLogo DNS, basta trocar este número.
-const version = '0.1.27'
+const version = '0.1.30'
 const repo = 'https://github.com/buscalogo/buscalogo-lauche/releases'
 const base = `${repo}/download/dns-v${version}`
 const releaseUrl = `${repo}/tag/dns-v${version}`
