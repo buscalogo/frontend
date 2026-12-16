@@ -141,10 +141,20 @@ const fetchJson = async (url, timeoutMs = 4000) => {
   return res.json()
 }
 
+// Endpoint próprio (functions/api/cambio.js no Cloudflare Pages). Tem
+// prioridade porque bloqueadores (Brave Shields, uBlock) barram as APIs de
+// terceiros chamadas direto do navegador. Em `vite dev` ele não existe e a
+// chamada cai nas APIs diretas.
+const proxy = (params) => fetchJson('/api/cambio?' + new URLSearchParams(params))
+
 /** Cotação atual: 1 `from` = rate `to`. */
 export function getLiveRate (from, to) {
   if (from === to) return Promise.resolve({ rate: 1, time: new Date(), source: '' })
   return cached(`live:${from}-${to}`, 60_000, async () => {
+    try {
+      const r = await proxy({ tipo: 'atual', de: from, para: to })
+      if (Number.isFinite(r?.rate) && r.rate > 0) return { rate: r.rate, time: new Date(r.time), source: r.source }
+    } catch { /* tenta as APIs direto */ }
     // AwesomeAPI (intradiária) quando o par envolve BRL ou ARS
     if (['BRL', 'ARS'].includes(from) || ['BRL', 'ARS'].includes(to)) {
       try {
@@ -178,6 +188,10 @@ export function getHistory (from, to, rangeKey) {
   const range = RANGES.find(r => r.key === rangeKey) || RANGES[1]
   return cached(`hist:${from}-${to}:${range.key}`, 30 * 60_000, async () => {
     const start = new Date(Date.now() - range.days * 86_400_000).toISOString().slice(0, 10)
+    try {
+      const pts = await proxy({ tipo: 'historico', de: from, para: to, inicio: start })
+      if (Array.isArray(pts)) return pts
+    } catch { /* tenta a API direto */ }
     const data = await fetchJson(`https://api.frankfurter.dev/v1/${start}..?from=${from}&to=${to}`)
     return Object.entries(data?.rates || {})
       .map(([date, r]) => ({ date, value: r[to] }))
