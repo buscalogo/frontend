@@ -1,6 +1,6 @@
 <template>
   <section class="cc fade-in rounded-2xl border border-[var(--bl-border)] bg-[var(--bl-surface)] p-5 md:p-6 mb-6">
-    <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div class="grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <!-- Coluna esquerda: cotação + conversor -->
       <div class="min-w-0">
         <div class="flex items-start justify-between gap-3">
@@ -367,8 +367,8 @@ const tooltipStyle = computed(() => {
   box-shadow: 0 0 0 2px rgba(232, 148, 42, 0.25);
 }
 .cc-input {
-  flex: 0 0 8.5rem;
-  width: 8.5rem;
+  flex: 1 1 5rem;
+  width: 5rem;
   min-width: 0;
   padding: 0.85rem 1rem;
   background: transparent;
@@ -383,9 +383,10 @@ const tooltipStyle = computed(() => {
   background: var(--bl-border);
 }
 .cc-select {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
-  padding: 0.85rem 0.75rem;
+  max-width: 70%;
+  padding: 0.85rem 0.5rem 0.85rem 0.75rem;
   background: transparent;
   color: var(--bl-ink);
   font-size: 0.95rem;
