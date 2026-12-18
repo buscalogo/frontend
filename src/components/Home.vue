@@ -141,6 +141,13 @@
         </div>
       </div>
 
+      <!-- Calculadora (busca "calculadora", "cal" ou uma conta como "2+2") -->
+      <div v-else-if="calcIntent" class="w-full">
+        <div class="max-w-[42rem] mx-auto md:mx-0 md:ml-[max(1rem,calc((100%-56rem)/2))] px-4 md:pl-6 lg:pl-8 pt-3">
+          <Calculator :initial="calcIntent.expr" />
+        </div>
+      </div>
+
       <div v-if="searchResults.length > 0" class="w-full">
         <div class="max-w-[42rem] mx-auto md:mx-0 md:ml-[max(1rem,calc((100%-56rem)/2))] px-4 md:pl-6 lg:pl-8">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3 border-b border-[var(--bl-border)]/70 mb-1">
@@ -226,7 +233,7 @@
         </div>
       </div>
 
-      <div v-else-if="!isSearching && searchResults.length === 0 && !currencyIntent" class="max-w-xl mx-auto px-4 text-center mt-12">
+      <div v-else-if="!isSearching && searchResults.length === 0 && !hasWidget" class="max-w-xl mx-auto px-4 text-center mt-12">
         <p class="text-[15px] mb-8 text-[var(--bl-muted)]">
           {{ hasEverHadSearchResults ? `Nenhum resultado encontrado para "${searchQuery || searchProgress.query || ''}".` : 'Busque para explorar o conhecimento colaborativo indexado pelas extensões conectadas.' }}
         </p>
@@ -243,7 +250,7 @@
         </div>
       </div>
 
-      <div v-if="searchProgress.status === 'no_peers' && !currencyIntent" class="max-w-2xl mx-auto px-4 text-center mt-6">
+      <div v-if="searchProgress.status === 'no_peers' && !hasWidget" class="max-w-2xl mx-auto px-4 text-center mt-6">
         <div class="p-5 rounded-2xl border border-[var(--bl-amber)]/30 bg-[var(--bl-amber-soft)] text-[var(--bl-ink)]">
           <h3 class="text-base font-semibold mb-1">Nenhuma extensão conectada</h3>
           <p class="text-sm text-[var(--bl-muted)]">Instale a extensão BuscaLogo para buscar em páginas indexadas pela rede.</p>
@@ -261,6 +268,8 @@ import ResultCard from './ResultCard.vue'
 import DefaultSearchHint from './DefaultSearchHint.vue'
 import CurrencyConverter from './CurrencyConverter.vue'
 import { parseCurrencyQuery } from '../utils/currency.js'
+import Calculator from './Calculator.vue'
+import { parseCalcQuery } from '../utils/calc.js'
 
 // Injeta do App.vue
 const updateAppConnectionStatus = inject('updateAppConnectionStatus', () => {})
@@ -315,6 +324,8 @@ const filterDomain = ref('')
 // Última consulta enviada (o widget de câmbio não muda enquanto o usuário digita)
 const submittedQuery = ref('')
 const currencyIntent = computed(() => parseCurrencyQuery(submittedQuery.value))
+const calcIntent = computed(() => (currencyIntent.value ? null : parseCalcQuery(submittedQuery.value)))
+const hasWidget = computed(() => !!(currencyIntent.value || calcIntent.value))
 
 // Estado para reconexão automática
 const isReconnecting = ref(false)
@@ -583,8 +594,8 @@ const performSearch = async () => {
 
   syncQueryToUrl(searchQuery.value)
   submittedQuery.value = searchQuery.value.trim()
-  // Consulta de câmbio: entra no layout de resultados mesmo sem peers
-  if (currencyIntent.value) hasEverHadSearchResults.value = true
+  // Câmbio/calculadora: entra no layout de resultados mesmo sem peers
+  if (hasWidget.value) hasEverHadSearchResults.value = true
   
   const startTime = Date.now()
   isSearching.value = true
@@ -790,9 +801,9 @@ onMounted(async () => {
   resetHomeRef.value = resetToInitial
   console.log('🚀 Inicializando BuscaLogo...')
 
-  // Mostra o widget de câmbio do deep-link já, sem esperar a conexão P2P
+  // Mostra o widget (câmbio/calculadora) do deep-link já, sem esperar a conexão P2P
   const deepLinkQ = readQueryParam()
-  if (deepLinkQ && parseCurrencyQuery(deepLinkQ)) {
+  if (deepLinkQ && (parseCurrencyQuery(deepLinkQ) || parseCalcQuery(deepLinkQ))) {
     searchQuery.value = deepLinkQ
     submittedQuery.value = deepLinkQ
     hasEverHadSearchResults.value = true
