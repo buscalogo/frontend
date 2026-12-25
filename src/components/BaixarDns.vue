@@ -45,6 +45,12 @@
     </div>
 
     <p class="mt-6 text-sm text-[var(--bl-muted)]">
+      <strong class="text-[var(--bl-ink)]">Para abrir um site,</strong> digite o nome na barra do navegador, como
+      <strong class="text-[var(--bl-ink)]">buscalogo.bl</strong>. No Chrome, Edge e Brave, na primeira visita a cada site
+      coloque uma barra no final: <strong class="text-[var(--bl-ink)]">buscalogo.bl/</strong>
+    </p>
+
+    <p class="mt-4 text-sm text-[var(--bl-muted)]">
       <strong class="text-[var(--bl-ink)]">Quer um domínio seu?</strong> Depois de instalar, abra
       <a href="https://registro.bl/" class="underline hover:text-[var(--bl-amber)]">registro.bl</a>, procure um nome e
       registre. O programa é a sua conta, sem e-mail nem senha. Quem já tem a versão 0.1.27 precisa instalar esta por cima.
@@ -61,7 +67,7 @@
 
 <script setup>
 // Ao publicar uma versão nova do BuscaLogo DNS, basta trocar este número.
-const version = '0.1.30'
+const version = '0.1.31'
 const repo = 'https://github.com/buscalogo/buscalogo-lauche/releases'
 const base = `${repo}/download/dns-v${version}`
 const releaseUrl = `${repo}/tag/dns-v${version}`
