@@ -67,7 +67,7 @@
 
 <script setup>
 // Ao publicar uma versão nova do BuscaLogo DNS, basta trocar este número.
-const version = '0.1.33'
+const version = '0.1.34'
 const repo = 'https://github.com/buscalogo/buscalogo-lauche/releases'
 const base = `${repo}/download/dns-v${version}`
 const releaseUrl = `${repo}/tag/dns-v${version}`
